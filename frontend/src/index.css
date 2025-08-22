@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Islamic Dhikr Diary Design System - All colors MUST be HSL */
+
+@layer base {
+  :root {
+    /* Islamic Color Palette */
+    --background: 36 100% 98%;
+    --foreground: 240 25% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 25% 15%;
+
+    /* Islamic Green Primary */
+    --primary: 150 60% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 150 60% 65%;
+
+    /* Peaceful Purple Secondary */
+    --secondary: 270 30% 75%;
+    --secondary-foreground: 240 25% 15%;
+
+    /* Soft Muted Tones */
+    --muted: 42 33% 92%;
+    --muted-foreground: 240 15% 60%;
+
+    /* Calming Accent */
+    --accent: 160 60% 70%;
+    --accent-foreground: 240 25% 15%;
+
+    /* Gentle Destructive */
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders & Inputs */
+    --border: 42 33% 88%;
+    --input: 42 33% 92%;
+    --ring: 150 60% 45%;
+
+    /* Sacred Gold */
+    --gold: 45 90% 60%;
+    --gold-foreground: 240 25% 15%;
+
+    /* Spiritual Lilac */
+    --lilac: 270 100% 90%;
+    --lilac-foreground: 240 25% 15%;
+
+    /* Serene Teal */
+    --teal: 160 60% 70%;
+    --teal-foreground: 240 25% 15%;
+
+    /* Design System Properties */
+    --radius: 0.75rem;
+
+    /* Beautiful Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-spiritual: linear-gradient(135deg, hsl(var(--lilac)), hsl(var(--teal)));
+    --gradient-peaceful: linear-gradient(180deg, hsl(var(--background)), hsl(var(--muted)));
+    --gradient-sacred: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--primary)) 100%);
+
+    /* Islamic Shadows */
+    --shadow-gentle: 0 4px 20px -4px hsl(var(--primary) / 0.1);
+    --shadow-elevated: 0 10px 40px -10px hsl(var(--primary) / 0.2);
+    --shadow-sacred: 0 0 30px hsl(var(--gold) / 0.3);
+
+    /* Smooth Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Islamic Pattern Background */
+  .islamic-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, hsl(var(--primary) / 0.05) 0%, transparent 30%),
+      radial-gradient(circle at 75% 75%, hsl(var(--gold) / 0.03) 0%, transparent 30%);
+  }
+
+  /* Spiritual Card Styles */
+  .card-spiritual {
+    @apply bg-card border border-border rounded-xl shadow-gentle transition-all duration-300 hover:shadow-elevated;
+  }
+
+  /* Sacred Button Variants */
+  .btn-sacred {
+    @apply bg-gradient-to-r from-gold to-primary text-primary-foreground font-semibold px-6 py-3 rounded-lg shadow-gentle transition-all duration-300 hover:shadow-sacred hover:scale-105;
+  }
+
+  .btn-peaceful {
+    @apply bg-gradient-to-r from-lilac to-teal text-foreground font-medium px-6 py-3 rounded-lg transition-all duration-300 hover:scale-105;
+  }
+
+  /* Islamic Typography */
+  .text-arabic {
+    font-family: 'Amiri', 'Scheherazade', serif;
+    @apply text-lg leading-relaxed;
+  }
+
+  .text-verse {
+    @apply text-center text-foreground/80 italic leading-loose;
+  }
+
+  /* Prayer Time Card */
+  .prayer-card {
+    @apply card-spiritual p-6 text-center bg-gradient-to-br from-card to-muted/30;
+  }
+
+  /* Dhikr Counter Styles */
+  .counter-circle {
+    @apply w-48 h-48 rounded-full bg-gradient-to-br from-primary to-primary-glow shadow-elevated flex items-center justify-center text-4xl font-bold text-primary-foreground transition-all duration-300 hover:scale-105 active:scale-95;
+  }
+
+  /* Animated Elements */
+  .fade-in {
+    @apply animate-in fade-in-0 duration-700;
+  }
+
+  .slide-up {
+    @apply animate-in slide-in-from-bottom-4 duration-500;
+  }
+
+  .bounce-gentle {
+    @apply animate-bounce;
+  }
+}
